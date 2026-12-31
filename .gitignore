@@ -1,0 +1,13 @@
+.DS_Store
+.env*
+CHANGELOG.local.md
+# music, recordings and print files stay at home
+*.mid
+*.midi
+*.mp3
+*.m4a
+*.wav
+*.lrc
+*.gcode
+*.3mf
+*.plan.json

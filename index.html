@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- connect-src 'none': the browser itself forbids this page to send anything anywhere -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Printer Songs</title>
+<meta name="description" content="Let the motors of a 3D printer play your music. Everything happens in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Printer Songs</h1>
+  <p class="lead">Let the motors of your 3D printer play a song. One file to print, one recording, done.</p>
+  <p class="pill">Your files stay on this computer</p>
+  <label class="switch corner"><input type="checkbox" id="chimes" checked><span>Page sounds</span></label>
+</header>
+<main>
+  <section class="card fox" id="step1" aria-labelledby="h1">
+    <h2 id="h1"><b>1</b> Choose the music</h2>
+    <label class="drop" id="dropSong"><input type="file" id="song" accept=".mid,.midi,audio/*,video/mp4">
+      <strong>Drop a MIDI file or a sound file here</strong><span>or click to choose one</span></label>
+    <div class="two">
+      <p><b>MIDI</b> is split by instrument. This sounds best.</p>
+      <p><b>Any other music</b> is split by frequency, voices included. This sounds like a robot.</p>
+    </div>
+    <button type="button" class="text" id="example">No file? Try “Ode to Joy”</button>
+  </section>
+
+  <section class="card violet" id="step2" aria-labelledby="h2" hidden>
+    <h2 id="h2"><b>2</b> Make the print file</h2>
+    <p id="about" class="about"></p>
+    <canvas id="lanes" role="img" aria-label="The tracks of the song"></canvas>
+    <div class="settings">
+      <div class="field audioOnly"><label for="from">Start at</label><input type="range" id="from" min="0" max="100" value="0" step="1"><output for="from"></output></div>
+      <div class="field audioOnly"><label for="long">Length</label><input type="range" id="long" min="5" max="240" value="30" step="1"><output for="long"></output></div>
+      <div class="field audioOnly"><label for="count">Frequency layers</label><input type="range" id="count" min="8" max="33" value="24" step="1"><output for="count"></output></div>
+      <div class="field"><label for="volume">Motor volume</label><input type="range" id="volume" min="10" max="50" value="30" step="5"><output for="volume"></output></div>
+      <label class="switch"><input type="checkbox" id="pairs" checked><span>Two tracks at once, to save time</span></label>
+    </div>
+    <div class="row">
+      <button type="button" class="tonal" id="hear">Hear a simulation</button>
+      <button type="button" class="filled" id="print">Download print file</button>
+      <button type="button" class="text" id="gcode">Plain G-code</button>
+    </div>
+    <p class="note" id="time"></p>
+    <details><summary>How to play and record it</summary>
+      <ol>
+        <li>Empty the print bed. The file does not heat, move or use filament; the motors only vibrate.</li>
+        <li>Put a phone right beside the printer, not on another table, and start recording. Then leave it where it is.</li>
+        <li>Start the file on the printer. You hear three beeps before every part and three at the very end.</li>
+        <li>Stop recording after the last three beeps. One recording, no cutting.</li>
+      </ol>
+      <p><b>It is louder than you think.</b> Try it by day, tell the people next door, and begin with a low volume.</p>
+      <p>Tested on one Bambu Lab A1 only. Other Bambu printers know the same command but are untested; other brands will not understand the file. If you turned on Developer Mode to send files, turn it off afterwards: it lets anybody in your network control the printer who has the access code.</p>
+    </details>
+  </section>
+
+  <section class="card teal" id="step3" aria-labelledby="h3">
+    <h2 id="h3"><b>3</b> Bring back the recording</h2>
+    <p id="which" class="about">Make a print file first, or load the song plan you saved.</p>
+    <label class="drop" id="dropTake"><input type="file" id="take" accept="audio/*,video/*" disabled>
+      <strong>Drop the recording here</strong><span>any format your browser can play</span></label>
+    <canvas id="align" role="img" aria-label="The parts of the recording move into line on their beeps" hidden></canvas>
+    <div class="row">
+      <button type="button" class="text" id="savePlan" disabled>Save song plan</button>
+      <label class="text button">Load song plan<input type="file" id="loadPlan" accept=".json,application/json"></label>
+    </div>
+  </section>
+
+  <section class="card green" id="step4" aria-labelledby="h4" hidden>
+    <h2 id="h4"><b>4</b> Your song</h2>
+    <p id="report" class="about"></p>
+    <div id="faders"></div>
+    <div class="row">
+      <button type="button" class="tonal" id="play">Play</button>
+      <button type="button" class="filled" id="wav">Download song</button>
+      <button type="button" class="text" id="stems">Download every track</button>
+    </div>
+  </section>
+</main>
+<div id="busy" hidden><label for="bar" id="doing">Working</label><progress id="bar" max="1" value="0"></progress></div>
+<p id="message" role="status" aria-live="polite"></p>
+<footer><p>Only use music you are allowed to use. Playing a song yourself does not make it yours to publish.</p></footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
