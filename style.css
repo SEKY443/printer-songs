@@ -10,6 +10,7 @@
 .violet { --card: light-dark(#f3eaff, #2a1c46); --soft: light-dark(#d0bcff, #513491); --strong: light-dark(#694dab, #d0bcff); --on: light-dark(#fef7ff, #23005c); --deep: light-dark(#3a197a, #e9ddff); }
 .teal { --card: light-dark(#c2f8f6, #06302f); --soft: light-dark(#9bd0ce, #00504f); --strong: light-dark(#006a68, #9bd0ce); --on: light-dark(#e3fffd, #00201f); --deep: light-dark(#003736, #b7edea); }
 .green { --card: light-dark(#d9f7c7, #142c0b); --soft: light-dark(#b2cfa2, #1c520a); --strong: light-dark(#346a22, #b2cfa2); --on: light-dark(#edffe0, #042100); --deep: light-dark(#0b3900, #ceebbd); }
+.gold { --card: light-dark(#ffecc7, #302200); --soft: light-dark(#f4bf26, #5a4300); --strong: light-dark(#775a00, #f4bf26); --on: light-dark(#fff8f2, #251a00); --deep: light-dark(#3f2e00, #f9e0ab); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--surface); color: var(--ink); font: 450 1.0625rem/1.5 Flex, system-ui, sans-serif; }
@@ -60,7 +61,7 @@ progress::-webkit-progress-bar { background: transparent; }
 progress::-webkit-progress-value { background: light-dark(#ff8c5c, #a63b00); border-radius: 99px; transition: inline-size .3s; }
 progress::-moz-progress-bar { background: light-dark(#ff8c5c, #a63b00); border-radius: 99px; }
 #message:empty { display: none; } #message { position: fixed; inset: auto 1rem 1rem; margin-inline: auto; width: fit-content; max-width: min(36rem, 100% - 2rem); padding: 1rem 1.5rem; border-radius: 1.75rem; background: light-dark(#650523, #ffd9dd); color: light-dark(#ffe9ea, #400012); font-weight: 600; z-index: 1; }
-footer { color: var(--muted); padding-block: 1.5rem 7rem; }
+footer { color: var(--muted); padding-block: 1.25rem 7rem; } footer .card { color: var(--ink); } footer .card p { margin: 0; } a.button { text-decoration: none; } a.text { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { .card:not([hidden]) { animation: rise var(--long) var(--enter); } @keyframes rise { from { translate: 0 2rem; opacity: 0; } } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width: 34rem) { .field { grid-template-columns: 1fr auto; } .field input { grid-column: 1 / -1; grid-row: 2; } #faders .field { grid-template-columns: 1fr; } #faders .field input { grid-row: auto; } }
