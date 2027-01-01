@@ -11,11 +11,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+<header class="fox">
   <h1>Printer Songs</h1>
   <p class="lead">Let the motors of your 3D printer play a song. One file to print, one recording, done.</p>
-  <p class="pill">Your files stay on this computer</p>
-  <label class="switch corner"><input type="checkbox" id="chimes" checked><span>Page sounds</span></label>
+  <div class="row">
+  <button type="button" class="filled" id="example">Try this example</button>
+  <label class="switch"><input type="checkbox" id="chimes" checked><span>Page sounds</span></label>
+  </div>
 </header>
 <main>
   <section class="card fox" id="step1" aria-labelledby="h1">
@@ -26,7 +28,6 @@
       <p><b>MIDI</b> is split by instrument. This sounds best.</p>
       <p><b>Any other music</b> is split by frequency, voices included. This sounds like a robot.</p>
     </div>
-    <button type="button" class="text" id="example">No file? Try “Ode to Joy”</button>
   </section>
 
   <section class="card violet" id="step2" aria-labelledby="h2" hidden>

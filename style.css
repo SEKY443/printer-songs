@@ -20,7 +20,6 @@ h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 4.6rem); font-weight: 850; line-he
 h2 { margin: 0 0 1rem; font-size: 1.6rem; font-weight: 750; line-height: 1.2; color: var(--deep); display: flex; align-items: center; gap: .75rem; }
 h2 b { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 1rem; background: var(--strong); color: var(--on); font-weight: 850; }
 .lead { font-size: 1.25rem; max-width: 34ch; margin-block: 1rem; text-wrap: pretty; }
-.pill { display: inline-block; margin: 0 1rem .5rem 0; padding: .4rem 1rem; border-radius: 99px; background: light-dark(#ffdbce, #591c00); color: light-dark(#591c00, #ffdbce); font-weight: 650; }
 main { display: grid; gap: 1.25rem; }
 .card { background: var(--card); border-radius: 2.25rem; padding: clamp(1.25rem, 5vw, 2rem); min-width: 0; }
 .about { margin: 0 0 1rem; } .note { color: var(--deep); font-weight: 600; margin-bottom: 0; }
@@ -38,7 +37,7 @@ canvas { display: block; width: 100%; border-radius: 1.5rem; background: var(--f
 .row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; align-items: center; }
 button, .button { font: inherit; font-weight: 700; border: 0; border-radius: 99px; padding: .8rem 1.5rem; min-height: 3rem; cursor: pointer; background: none; color: var(--strong); transition: border-radius var(--short) var(--move), scale var(--short) var(--move); }
 .filled { background: var(--strong); color: var(--on); } .tonal { background: var(--soft); color: var(--deep); }
-.text { padding-inline: .9rem; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; } #example { margin-left: -.9rem; }
+.text { padding-inline: .9rem; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
 button:hover:not(:disabled), .button:hover { border-radius: 1rem; } button:active:not(:disabled) { border-radius: .75rem; scale: .96; }
 button:disabled { opacity: .5; cursor: default; }
 .button { position: relative; display: inline-flex; align-items: center; } .button input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
